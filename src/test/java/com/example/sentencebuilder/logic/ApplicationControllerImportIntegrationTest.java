@@ -16,7 +16,7 @@ import org.junit.jupiter.api.io.TempDir;
  * Tests import-to-vocabulary integration with temporary text files and an
  * in-memory controller, without requiring a live database.
  *
- * <p>I, Jinesh Patel (NetID: JAP220022), started these tests on October 30,
+ * <p>Jinesh Patel (NetID: JAP220022) started these tests on October 30,
  * 2026 for CS4485.0W1 Senior Design, Team 25.
  * AI prompt: Test that successful imports feed sentence generation and that
  * cancelling a partially processed import leaves shared data unchanged.

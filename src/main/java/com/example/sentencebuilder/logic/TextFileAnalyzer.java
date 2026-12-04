@@ -17,7 +17,7 @@ import java.util.function.BooleanSupplier;
  * An initial pass counts lines for determinate progress; a second pass
  * analyzes text and stages vocabulary changes in the supplied object.
  *
- * <p>I, Jinesh Patel (NetID: JAP220022), started this module on September 25,
+ * <p>Jinesh Patel (NetID: JAP220022) started this module on September 25,
  * 2026 for CS4485.0W1 Senior Design, Team 25. I integrated vocabulary on
  * October 16 and the shared controller on October 23, 2026.
  * AI prompt: Analyze UTF-8 text files with the project's tokenizer and

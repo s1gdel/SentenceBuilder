@@ -129,7 +129,7 @@ public class GenerateController {
 
     /**
      * Disables generation controls until the application has usable vocabulary.
-     * Contribution (October 30, 2026): I, Jinesh Patel, added this UI guard
+     * Contribution (October 30, 2026): Jinesh Patel (NetID: JAP220022) added this UI guard
      * without changing the team's sentence-generation algorithms.
      * AI prompt: Disable generation controls until imported vocabulary exists.
      *

@@ -7,7 +7,7 @@ import java.nio.file.Path;
  * File-local counts remain separate from vocabulary state, avoiding the need
  * for the UI to reread files or inspect internal data structures.
  *
- * <p>I, Jinesh Patel (NetID: JAP220022), started this record on September 25,
+ * <p>Jinesh Patel (NetID: JAP220022) started this record on September 25,
  * 2026 for CS4485.0W1 Senior Design, Team 25. I added distinct-word
  * reporting on October 16, 2026.
  * AI prompt: Create an immutable import summary with source path, line and

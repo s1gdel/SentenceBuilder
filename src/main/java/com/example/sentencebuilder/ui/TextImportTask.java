@@ -12,7 +12,7 @@ import java.util.Objects;
  * Progress and status are published through Task properties rather than
  * directly modifying JavaFX controls from the worker.
  *
- * <p>I, Jinesh Patel (NetID: JAP220022), started this task on October 9,
+ * <p>Jinesh Patel (NetID: JAP220022) started this task on October 9,
  * 2026 for CS4485.0W1 Senior Design, Team 25. I connected it to the
  * shared application controller on October 23, 2026.
  * AI prompt: Run file import on a JavaFX background Task that reports

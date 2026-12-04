@@ -43,6 +43,9 @@ public final class ImportTokenizer {
      * Splits a trimmed line into raw tokens. Dashes written between words (--, an em dash,
      * an en dash) count as spaces, so "yes--no" gives two words instead of one.
      *
+     * AI assistance: Updated imported-text tokenization to treat double hyphens,
+     * em dashes, and en dashes between words as separators.
+     *
      * @param trimmedLine nonblank line with no leading or trailing whitespace
      * @return raw tokens, which may still carry edge punctuation
      */
@@ -53,6 +56,9 @@ public final class ImportTokenizer {
     /**
      * A token is a word only if it has at least one letter or digit, so leftovers such as
      * "--", "_", or "***" are dropped instead of being learned as words.
+     *
+     * AI assistance: Added token validation to discard punctuation-only tokens
+     * that contain no letters or digits.
      *
      * @param cleaned token after edge punctuation was removed
      * @return true when the token should be kept

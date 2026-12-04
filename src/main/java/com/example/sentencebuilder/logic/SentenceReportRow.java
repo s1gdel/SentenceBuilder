@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 /**
  * One row of the sentence-history report, including how often the same text was generated.
  * Written by Merit Bhusal (NetID: mxb220125) for CS4485.0W1 Senior Design,
- * Fall 2026, Team 25, Sentence Builder, starting December 3, 2026.
+ * Fall 2026, Team 25, Sentence Builder, starting Nov 23, 2026.
  *
  * @param text sentence text
  * @param method name of the algorithm that produced it

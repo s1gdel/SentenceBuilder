@@ -1,19 +1,19 @@
 package com.example.sentencebuilder.logic;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 /**
  * Tests the word report, the sentence-history report, and that typing in
  * autocomplete no longer re-saves the whole vocabulary.
  * Written by Merit Bhusal (NetID: mxb220125) for CS4485.0W1 Senior Design,
- * Fall 2026, Team 25, Sentence Builder, starting December 3, 2026.
+ * Fall 2026, Team 25, Sentence Builder, starting Nov 23, 2026.
+ * AI prompt: check that the word report and sentence history report are generated correctly, and that autocomplete choices do not trigger a full vocabulary save.
  */
 class ReportsAndHistoryTest {
 

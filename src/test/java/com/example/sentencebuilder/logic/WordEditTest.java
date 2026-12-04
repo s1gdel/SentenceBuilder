@@ -1,19 +1,19 @@
 package com.example.sentencebuilder.logic;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import org.junit.jupiter.api.Test;
 
 /**
  * Tests viewing, editing, and deleting a word through the application controller.
  * Written by Merit Bhusal (NetID: mxb220125) for CS4485.0W1 Senior Design,
- * Fall 2026, Team 25, Sentence Builder, starting December 3, 2026.
+ * Fall 2026, Team 25, Sentence Builder, starting Nov 23, 2026.
+ * AI prompt: look at the application controller's word editing and deletion features, and verify that they work correctly, including handling of invalid edits and storage failures.
  */
 class WordEditTest {
 

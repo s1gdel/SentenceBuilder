@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * Everything the Words screen shows about one word.
  * Written by Merit Bhusal (NetID: mxb220125) and Lance Miller (NetID: LCM230001) for CS4485.0W1 Senior Design,
- * Fall 2026, Team 25, Sentence Builder, starting December 3, 2026.
+ * Fall 2026, Team 25, Sentence Builder, starting Nov 23, 2026.
  *
  * @param text normalized word text
  * @param occurrenceCount how many times the word has been seen

@@ -1,8 +1,12 @@
 package com.example.sentencebuilder.ui;
 
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
 import com.example.sentencebuilder.logic.ApplicationController;
 import com.example.sentencebuilder.logic.SentenceReportRow;
 import com.example.sentencebuilder.logic.WordReportRow;
+
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -15,9 +19,6 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
-import java.time.format.DateTimeFormatter;
-import java.util.Locale;
-
 /**
  * Shows the word report and the sentence-history report.
  * Written by Merit Bhusal (NetID: mxb220125) for CS4485.0W1 Senior Design,
@@ -25,6 +26,9 @@ import java.util.Locale;
  *
  * <p>This screen only displays rows handed to it by the ApplicationController.
  * It never touches the database.
+ *
+ * AI assistance: Reviewed and refined the reports interface, including
+ * vocabulary statistics, sentence-history display, filtering, and sorting.
  */
 public class ReportsController {
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");

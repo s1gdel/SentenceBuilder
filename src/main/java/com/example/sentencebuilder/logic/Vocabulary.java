@@ -286,6 +286,9 @@ public class Vocabulary {
      * moved to the new text, so suggestions keep working. Renaming to a word that already
      * exists is refused, because that would silently merge two words.
      *
+     * AI assistance: Added word-renaming logic that updates associated follower
+     * relationships and prevents renaming a word to an existing word.
+     *
      * @param oldText current text of the word
      * @param newText new text; may equal the old text to change only the counts
      * @param occurrences new occurrence count
@@ -335,6 +338,7 @@ public class Vocabulary {
 
     /**
      * Removes a word and every follower link that starts or ends at it.
+     *
      *
      * @param wordText word to remove
      * @return true if the word existed

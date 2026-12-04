@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
+<!--
+  I, Merit Bhusal (NetID: MXB220125), started this layout on Nov 23,
+  2026 for CS4485.0W1 Senior Design, Team 25.
+  AI prompt: Reports screen layout.
+-->
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>

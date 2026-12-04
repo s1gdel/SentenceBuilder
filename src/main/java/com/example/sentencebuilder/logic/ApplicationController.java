@@ -147,6 +147,9 @@ public class ApplicationController {
      * normal one. If no start word is given, each sentence starts from a different randomly
      * chosen known word, so the batch is not just one sentence repeated.
      *
+     * AI assistance: Added batch sentence generation with support for a specified
+     * starting word or randomly selected starting words.
+     *
      * @param startWordText start word for every sentence, or blank to pick random known words
      * @param count how many sentences to generate, from 1 to {@link #MAX_BATCH_SIZE}
      * @param maxWords maximum number of words in each sentence
@@ -177,6 +180,7 @@ public class ApplicationController {
 
     /**
      * Adds a whole batch of generated sentences to the learned vocabulary with a single save.
+     *
      *
      * @param sentences sentences to learn from
      */
@@ -228,6 +232,7 @@ public class ApplicationController {
     /**
      * Looks up one word with its counts and the words that follow it.
      *
+     *
      * @param wordText word to look up
      * @return its details, or null if the word is not known
      */
@@ -253,6 +258,9 @@ public class ApplicationController {
     /**
      * Edits one word's text and counts, in memory and in storage. The storage change is
      * made first, so a database failure leaves the in-memory vocabulary unchanged.
+     *
+     * AI assistance: Added word-editing logic with validation and synchronized
+     * updates to the in-memory vocabulary and database.
      *
      * @param oldText current text of the word
      * @param newText new text; use the same text to change only the counts
@@ -297,6 +305,9 @@ public class ApplicationController {
     /**
      * Deletes a word and every follower link that uses it, in storage and in memory.
      *
+     * AI assistance: Added word deletion that removes associated follower
+     * relationships and keeps the database and in-memory vocabulary consistent.
+     *
      * @param wordText word to delete
      * @return true if the word existed
      */
@@ -314,6 +325,7 @@ public class ApplicationController {
     /**
      * Builds the word report: every learned word with its statistics, in alphabetical order.
      * The UI may re-sort or filter the rows; this is the normal order.
+     *
      *
      * @return one row per known word, sorted A to Z
      */
@@ -335,6 +347,7 @@ public class ApplicationController {
      * Builds the sentence-history report, newest first, counting how many times each exact
      * sentence was generated so duplicates stand out. With a repository this includes
      * sentences from earlier sessions; without one it covers only the current session.
+     *
      *
      * @return one row per generated sentence
      */
@@ -413,6 +426,10 @@ public class ApplicationController {
      * autocomplete. Both words must already be known; use
      * {@link #recordApprovedSuggestionChoice(String, String)} only after explicit
      * user approval to add an unfamiliar word.
+     *
+     * AI assistance: Improved autocomplete persistence so selecting a suggestion
+     * updates only the affected word and follower data instead of saving the
+     * entire vocabulary each time.
      *
      * @param previousWordText completed word before the cursor
      * @param chosenWordText word the user chose or typed next

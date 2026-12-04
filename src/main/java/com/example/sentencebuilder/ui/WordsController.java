@@ -1,9 +1,13 @@
 package com.example.sentencebuilder.ui;
 
+import java.util.Locale;
+import java.util.Optional;
+
 import com.example.sentencebuilder.logic.ApplicationController;
 import com.example.sentencebuilder.logic.StorageException;
 import com.example.sentencebuilder.logic.WordDetails;
 import com.example.sentencebuilder.logic.WordReportRow;
+
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -19,9 +23,6 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
-import java.util.Locale;
-import java.util.Optional;
-
 /**
  * Lets the user look at one word, change its text or counts, or delete it.
  * Written by Merit Bhusal (NetID: mxb220125) for CS4485.0W1 Senior Design,
@@ -29,6 +30,10 @@ import java.util.Optional;
  *
  * <p>This screen only reads input and shows results. The rules for what edits are
  * allowed live in ApplicationController, and the database is never touched here.
+ *
+ * AI prompt: Review my code for the word-management interface for viewing, editing,
+ * and deleting vocabulary entries. Let me Know if the interface correctly reflects the
+ *  underlying data and handles user actions appropriately.
  */
 public class WordsController {
 

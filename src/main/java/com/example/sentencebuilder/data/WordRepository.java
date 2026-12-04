@@ -1,5 +1,18 @@
 package com.example.sentencebuilder.data;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
 import com.example.sentencebuilder.logic.GenerationMethod;
 import com.example.sentencebuilder.logic.ImportSummary;
 import com.example.sentencebuilder.logic.Sentence;
@@ -8,19 +21,6 @@ import com.example.sentencebuilder.logic.StorageException;
 import com.example.sentencebuilder.logic.Vocabulary;
 import com.example.sentencebuilder.logic.VocabularyRepository;
 import com.example.sentencebuilder.logic.Word;
-
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Timestamp;
-import java.sql.Statement;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
 
 /**
  * Stores and loads Sentence Builder data in MySQL/MariaDB using JDBC.
@@ -32,6 +32,9 @@ import java.util.Objects;
  * before returning, SQLException never escapes (it is wrapped in {@link StorageException}),
  * and whole objects are passed in rather than loose fields. All SQL lives here, never in
  * the ui or logic layers. The tables are defined in resources/database/schema.sql.
+ *
+ * AI prompt: Support vocabulary management with JDBC database operations,
+ * sentence history, and word relationship updates.
  */
 public class WordRepository implements VocabularyRepository {
 
@@ -217,6 +220,7 @@ public class WordRepository implements VocabularyRepository {
     /**
      * Reads every stored generated sentence, newest first, so reports can look for duplicates.
      *
+     *
      * @return sentence history; empty when nothing is stored yet
      */
     @Override
@@ -244,6 +248,7 @@ public class WordRepository implements VocabularyRepository {
     /**
      * Changes one stored word's text and counts in a single statement.
      *
+     *
      * @param oldText current stored text
      * @param newText new text, or the same text to change only the counts
      * @param occurrenceCount new occurrence count
@@ -251,6 +256,7 @@ public class WordRepository implements VocabularyRepository {
      * @param sentenceEndCount new sentence-end count
      */
     @Override
+    //* AI prompt: Update one word's text and counts.
     public void updateWord(String oldText, String newText,
             long occurrenceCount, long sentenceStartCount, long sentenceEndCount) {
         Objects.requireNonNull(oldText, "oldText");
@@ -276,6 +282,7 @@ public class WordRepository implements VocabularyRepository {
 
     /**
      * Deletes one stored word and its follower links in one transaction.
+     *
      *
      * @param wordText word to delete
      */

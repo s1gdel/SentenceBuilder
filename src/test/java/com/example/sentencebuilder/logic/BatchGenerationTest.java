@@ -1,17 +1,18 @@
 package com.example.sentencebuilder.logic;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.List;
-
 import org.junit.jupiter.api.Test;
 
 /**
  * Tests batch sentence generation and adding a batch back into the vocabulary.
  * Written by Merit Bhusal (NetID: mxb220125) for CS4485.0W1 Senior Design,
- * Fall 2026, Team 25, Sentence Builder, starting December 3, 2026.
+ * Fall 2026, Team 25, Sentence Builder, starting Nov 23, 2026.
+ * AI prompt: Create unit tests for batch sentence generation and
+ * verify that generated sentences are correctly added to the vocabulary.
  */
 class BatchGenerationTest {
 

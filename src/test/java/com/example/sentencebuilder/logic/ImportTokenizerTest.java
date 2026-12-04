@@ -1,16 +1,16 @@
 package com.example.sentencebuilder.logic;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 /**
  * Tests that the tokenizer drops dash and underscore junk without changing normal text.
  * Written by Merit Bhusal (NetID: mxb220125) for CS4485.0W1 Senior Design,
- * Fall 2026, Team 25, Sentence Builder, starting December 3, 2026.
+ * Fall 2026, Team 25, Sentence Builder, starting Nov 23, 2026.
+ * AI prompt: Check that the tokenizer correctly handles dashes, underscores, and other symbols in sentences.
  */
 class ImportTokenizerTest {
 

@@ -1,5 +1,7 @@
 package com.example.sentencebuilder;
 
+import java.io.IOException;
+
 import com.example.sentencebuilder.data.WordRepository;
 import com.example.sentencebuilder.logic.ApplicationController;
 import com.example.sentencebuilder.ui.AutocompleteController;
@@ -7,14 +9,13 @@ import com.example.sentencebuilder.ui.GenerateController;
 import com.example.sentencebuilder.ui.ImportController;
 import com.example.sentencebuilder.ui.ReportsController;
 import com.example.sentencebuilder.ui.WordsController;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 /**
  * Starts the JavaFX application and displays the Sentence Builder screens.
@@ -73,6 +74,7 @@ public class HelloApplication extends Application {
 
         FXMLLoader autocompleteLoader = new FXMLLoader(
                 HelloApplication.class.getResource("autocomplete-view.fxml"));
+        // AI prompt: Add Reports and Words tabs. - Merit Bhusal
         Tab autocompleteTab = new Tab("Auto-complete", autocompleteLoader.load());
         autocompleteTab.setClosable(false);
 

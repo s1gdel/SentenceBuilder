@@ -69,7 +69,7 @@ public class Word {
 
     /**
      * Adds previously staged word counts after a completed import.
-     * Contribution (October 23, 2026): Jinesh Patel added this merge
+     * Contribution (October 23, 2026): Jinesh Patel (NetID: JAP220022) added this merge
      * support to prevent cancelled imports from changing shared totals.
      * AI prompt: Add completed import counts to an existing word with
      * nonnegative validation.

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.sentencebuilder.ui.WordsController">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label text="Words" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <Label text="Pick a word to see how it is used, then edit or delete it." wrapText="true"/>
+
+    <HBox spacing="12.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="6.0" prefWidth="220.0" minWidth="180.0">
+            <TextField fx:id="filterField" promptText="Search words"/>
+            <ListView fx:id="wordList" VBox.vgrow="ALWAYS"/>
+            <Label fx:id="countLabel"/>
+        </VBox>
+
+        <VBox fx:id="detailBox" spacing="8.0" HBox.hgrow="ALWAYS" disable="true">
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Word:" minWidth="110.0"/>
+                <TextField fx:id="textField" HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Times seen:" minWidth="110.0"/>
+                <TextField fx:id="occurrenceField" prefWidth="100.0"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Starts sentence:" minWidth="110.0"/>
+                <TextField fx:id="startField" prefWidth="100.0"/>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+                <Label text="Ends sentence:" minWidth="110.0"/>
+                <TextField fx:id="endField" prefWidth="100.0"/>
+            </HBox>
+            <HBox spacing="8.0">
+                <Button fx:id="saveButton" text="Save changes" onAction="#onSave"/>
+                <Button fx:id="deleteButton" text="Delete word" onAction="#onDelete"/>
+            </HBox>
+            <Label fx:id="messageLabel" wrapText="true"/>
+
+            <Label text="Words that follow it" style="-fx-font-weight: bold;"/>
+            <TableView fx:id="followerTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="followerWordColumn" text="Next word" prefWidth="160.0"/>
+                    <TableColumn fx:id="followerCountColumn" text="Times" prefWidth="80.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

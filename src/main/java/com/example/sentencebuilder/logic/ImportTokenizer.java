@@ -13,7 +13,11 @@ import java.util.Set;
  */
 public final class ImportTokenizer {
 
-    private static final String TRAILING_PUNCTUATION = ".,;:!?\"'()";
+    private static final String TRAILING_PUNCTUATION =
+            ".,;:!?\"'()-_*[]{}<>\u2026\u201c\u201d\u2018\u2019";
+
+    /** Dashes that join two words with no spaces, as in: yes--no. Treated as a space. */
+    private static final String DASH_SEPARATORS = "--+|[\u2014\u2013]";
 
     /** Closing quotes and brackets that may follow a sentence-ending mark, as in: said."  */
     private static final String CLOSERS = "\"')\u201d\u2019";
@@ -36,6 +40,28 @@ public final class ImportTokenizer {
     }
 
     /**
+     * Splits a trimmed line into raw tokens. Dashes written between words (--, an em dash,
+     * an en dash) count as spaces, so "yes--no" gives two words instead of one.
+     *
+     * @param trimmedLine nonblank line with no leading or trailing whitespace
+     * @return raw tokens, which may still carry edge punctuation
+     */
+    private static String[] splitRawTokens(String trimmedLine) {
+        return trimmedLine.replaceAll(DASH_SEPARATORS, " ").trim().split("\\s+");
+    }
+
+    /**
+     * A token is a word only if it has at least one letter or digit, so leftovers such as
+     * "--", "_", or "***" are dropped instead of being learned as words.
+     *
+     * @param cleaned token after edge punctuation was removed
+     * @return true when the token should be kept
+     */
+    private static boolean isWord(String cleaned) {
+        return cleaned.codePoints().anyMatch(Character::isLetterOrDigit);
+    }
+
+    /**
      * Same word splitting as {@link #tokenizeLine(String)}, but also reports which
      * words end a sentence, so the caller can keep sentences from running together.
      *
@@ -50,9 +76,10 @@ public final class ImportTokenizer {
         }
 
         List<SentenceToken> tokens = new ArrayList<>();
-        for (String rawToken : trimmedLine.split("\\s+")) {
-            String normalized = Word.normalize(stripEdgePunctuation(rawToken));
-            if (!normalized.isEmpty()) {
+        for (String rawToken : splitRawTokens(trimmedLine)) {
+            String cleaned = stripEdgePunctuation(rawToken);
+            String normalized = Word.normalize(cleaned);
+            if (isWord(cleaned)) {
                 tokens.add(new SentenceToken(normalized, endsSentence(rawToken, normalized)));
             }
         }
@@ -95,12 +122,12 @@ public final class ImportTokenizer {
             return List.of();
         }
 
-        String[] rawTokens = trimmedLine.split("\\s+");
+        String[] rawTokens = splitRawTokens(trimmedLine);
         List<String> tokens = new ArrayList<>(rawTokens.length);
         for (String rawToken : rawTokens) {
             String cleaned = stripEdgePunctuation(rawToken);
             String normalized = Word.normalize(cleaned);
-            if (!normalized.isEmpty()) {
+            if (isWord(cleaned)) {
                 tokens.add(normalized);
             }
         }

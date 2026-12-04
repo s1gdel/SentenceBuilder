@@ -3,6 +3,7 @@ package com.example.sentencebuilder.data;
 import com.example.sentencebuilder.logic.GenerationMethod;
 import com.example.sentencebuilder.logic.ImportSummary;
 import com.example.sentencebuilder.logic.Sentence;
+import com.example.sentencebuilder.logic.SentenceHistoryEntry;
 import com.example.sentencebuilder.logic.StorageException;
 import com.example.sentencebuilder.logic.Vocabulary;
 import com.example.sentencebuilder.logic.VocabularyRepository;
@@ -13,8 +14,11 @@ import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -207,6 +211,103 @@ public class WordRepository implements VocabularyRepository {
             statement.executeUpdate();
         } catch (SQLException exception) {
             throw failed("save the generated sentence", exception);
+        }
+    }
+
+    /**
+     * Reads every stored generated sentence, newest first, so reports can look for duplicates.
+     *
+     * @return sentence history; empty when nothing is stored yet
+     */
+    @Override
+    public List<SentenceHistoryEntry> loadGeneratedSentences() {
+        List<SentenceHistoryEntry> entries = new ArrayList<>();
+        String sql = "SELECT sentence_text, generation_method, generated_at FROM generated_sentences "
+                + "ORDER BY generated_at DESC, sentence_id DESC";
+
+        try (Connection connection = open();
+             Statement statement = connection.createStatement();
+             ResultSet rows = statement.executeQuery(sql)) {
+            while (rows.next()) {
+                Timestamp stamp = rows.getTimestamp("generated_at");
+                entries.add(new SentenceHistoryEntry(
+                        rows.getString("sentence_text"),
+                        rows.getString("generation_method"),
+                        stamp == null ? null : stamp.toLocalDateTime()));
+            }
+        } catch (SQLException exception) {
+            throw failed("load the sentence history", exception);
+        }
+        return entries;
+    }
+
+    /**
+     * Changes one stored word's text and counts in a single statement.
+     *
+     * @param oldText current stored text
+     * @param newText new text, or the same text to change only the counts
+     * @param occurrenceCount new occurrence count
+     * @param sentenceStartCount new sentence-start count
+     * @param sentenceEndCount new sentence-end count
+     */
+    @Override
+    public void updateWord(String oldText, String newText,
+            long occurrenceCount, long sentenceStartCount, long sentenceEndCount) {
+        Objects.requireNonNull(oldText, "oldText");
+        Objects.requireNonNull(newText, "newText");
+        if (newText.length() > MAX_WORD_LENGTH) {
+            throw new IllegalArgumentException("A word can be at most " + MAX_WORD_LENGTH + " characters.");
+        }
+        String sql = "UPDATE words SET word_text = ?, occurrence_count = ?, "
+                + "sentence_start_count = ?, sentence_end_count = ? WHERE word_text = ?";
+
+        try (Connection connection = open();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, newText);
+            statement.setLong(2, occurrenceCount);
+            statement.setLong(3, sentenceStartCount);
+            statement.setLong(4, sentenceEndCount);
+            statement.setString(5, oldText);
+            statement.executeUpdate();
+        } catch (SQLException exception) {
+            throw failed("update the word", exception);
+        }
+    }
+
+    /**
+     * Deletes one stored word and its follower links in one transaction.
+     *
+     * @param wordText word to delete
+     */
+    @Override
+    public void deleteWord(String wordText) {
+        Objects.requireNonNull(wordText, "wordText");
+
+        try (Connection connection = open()) {
+            connection.setAutoCommit(false);
+            try {
+                Long id = findWordId(connection, wordText);
+                if (id != null) {
+                    runUpdate(connection, "DELETE FROM word_followers WHERE word_id = ? OR following_word_id = ?", id, id);
+                    runUpdate(connection, "UPDATE generated_sentences SET starting_word_id = NULL WHERE starting_word_id = ?", id);
+                    runUpdate(connection, "DELETE FROM words WHERE word_id = ?", id);
+                }
+                connection.commit();
+            } catch (SQLException | RuntimeException failure) {
+                connection.rollback();
+                throw failure;
+            }
+        } catch (SQLException exception) {
+            throw failed("delete the word", exception);
+        }
+    }
+
+    private static void runUpdate(Connection connection, String sql, long... ids) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            for (int i = 0; i < ids.length; i++) {
+                statement.setLong(i + 1, ids[i]);
+            }
+            statement.executeUpdate();
         }
     }
 

@@ -88,6 +88,22 @@ public class Word {
     }
 
     /**
+     * Replaces all three counts. Used when the user edits a word on the Words screen.
+     *
+     * @param occurrences new occurrence count
+     * @param sentenceStarts new sentence-start count
+     * @param sentenceEnds new sentence-end count
+     */
+    void setCounts(long occurrences, long sentenceStarts, long sentenceEnds) {
+        if (occurrences < 0 || sentenceStarts < 0 || sentenceEnds < 0) {
+            throw new IllegalArgumentException("Word counts cannot be negative.");
+        }
+        occurrenceCount = occurrences;
+        sentenceStartCount = sentenceStarts;
+        sentenceEndCount = sentenceEnds;
+    }
+
+    /**
      * Returns how many times this word started a learned line.
      *
      * @return sentence-start count

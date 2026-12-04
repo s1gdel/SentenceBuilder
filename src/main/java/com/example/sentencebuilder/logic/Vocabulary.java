@@ -281,6 +281,77 @@ public class Vocabulary {
         return Collections.unmodifiableMap(wordsByText);
     }
 
+    /**
+     * Changes one word's text and counts. Every follower link that mentions the word is
+     * moved to the new text, so suggestions keep working. Renaming to a word that already
+     * exists is refused, because that would silently merge two words.
+     *
+     * @param oldText current text of the word
+     * @param newText new text; may equal the old text to change only the counts
+     * @param occurrences new occurrence count
+     * @param sentenceStarts new sentence-start count
+     * @param sentenceEnds new sentence-end count
+     * @throws IllegalArgumentException if the word is unknown, the new text is blank or taken,
+     *         or a count is negative
+     */
+    public void editWord(
+            String oldText, String newText, long occurrences, long sentenceStarts, long sentenceEnds) {
+        String oldKey = normalizeRequired(oldText, "oldText");
+        String newKey = normalizeRequired(newText, "newText");
+        Word existing = wordsByText.get(oldKey);
+        if (existing == null) {
+            throw new IllegalArgumentException("\"" + oldKey + "\" is not a known word.");
+        }
+        if (!oldKey.equals(newKey) && wordsByText.containsKey(newKey)) {
+            throw new IllegalArgumentException("\"" + newKey + "\" already exists.");
+        }
+
+        if (oldKey.equals(newKey)) {
+            existing.setCounts(occurrences, sentenceStarts, sentenceEnds);
+            return;
+        }
+
+        Word renamed = new Word(newKey);
+        renamed.setCounts(occurrences, sentenceStarts, sentenceEnds);
+        wordsByText.remove(oldKey);
+        wordsByText.put(newKey, renamed);
+
+        Map<String, Integer> ownFollowers = followerCounts.remove(oldKey);
+        if (ownFollowers != null) {
+            followerCounts.put(newKey, ownFollowers);
+        }
+        for (Map<String, Integer> followers : followerCounts.values()) {
+            if (followers.containsKey(oldKey)) {
+                Map<String, Integer> rebuilt = new LinkedHashMap<>();
+                for (Map.Entry<String, Integer> entry : followers.entrySet()) {
+                    rebuilt.put(entry.getKey().equals(oldKey) ? newKey : entry.getKey(), entry.getValue());
+                }
+                followers.clear();
+                followers.putAll(rebuilt);
+            }
+        }
+        previousWord = null;
+    }
+
+    /**
+     * Removes a word and every follower link that starts or ends at it.
+     *
+     * @param wordText word to remove
+     * @return true if the word existed
+     */
+    public boolean removeWord(String wordText) {
+        String key = normalizeRequired(wordText, "wordText");
+        if (wordsByText.remove(key) == null) {
+            return false;
+        }
+        followerCounts.remove(key);
+        for (Map<String, Integer> followers : followerCounts.values()) {
+            followers.remove(key);
+        }
+        previousWord = null;
+        return true;
+    }
+
     private Word getOrCreateWord(String normalizedToken) {
         Word existing = wordsByText.get(normalizedToken);
         if (existing != null) {

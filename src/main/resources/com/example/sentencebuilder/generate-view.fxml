@@ -45,6 +45,21 @@
                 onAction="#onGenerate"/>
     </HBox>
 
+    <HBox alignment="CENTER_LEFT" spacing="8.0">
+        <Label text="Batch of:"/>
+        <Spinner fx:id="batchSizeSpinner"
+                 min="1" max="100" initialValue="10"
+                 editable="true"
+                 prefWidth="90.0"/>
+        <Button fx:id="batchButton" text="Generate batch" onAction="#onGenerateBatch"/>
+        <Button fx:id="addBatchButton"
+                text="Add batch to vocabulary"
+                disable="true"
+                onAction="#onAddBatch"/>
+    </HBox>
+    <Label text="Leave the start word empty to start each batch sentence from a random known word."
+           wrapText="true"/>
+
     <Label fx:id="messageLabel" wrapText="true"/>
     <Label text="Latest sentence" style="-fx-font-weight: bold;"/>
     <Label fx:id="resultLabel"
@@ -52,6 +67,14 @@
            style="-fx-font-size: 16px;"
            minHeight="48.0"/>
 
-    <Label text="History (newest first)" style="-fx-font-weight: bold;"/>
-    <ListView fx:id="historyList" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="12.0" VBox.vgrow="ALWAYS">
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label text="History (newest first)" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="historyList" VBox.vgrow="ALWAYS"/>
+        </VBox>
+        <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+            <Label fx:id="batchLabel" text="Latest batch" style="-fx-font-weight: bold;"/>
+            <ListView fx:id="batchList" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </HBox>
 </VBox>

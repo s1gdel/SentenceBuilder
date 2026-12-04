@@ -5,6 +5,9 @@ import com.example.sentencebuilder.logic.GenerationMethod;
 import com.example.sentencebuilder.logic.Sentence;
 import com.example.sentencebuilder.logic.StorageException;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -47,6 +50,24 @@ public class GenerateController {
 
     @FXML
     private ListView<String> historyList;
+
+    @FXML
+    private Spinner<Integer> batchSizeSpinner;
+
+    @FXML
+    private Button batchButton;
+
+    @FXML
+    private Button addBatchButton;
+
+    @FXML
+    private Label batchLabel;
+
+    @FXML
+    private ListView<String> batchList;
+
+    /** Sentences from the latest batch, kept so they can be added to the vocabulary. */
+    private List<Sentence> latestBatch = new ArrayList<>();
 
     private ApplicationController applicationController;
 
@@ -119,6 +140,8 @@ public class GenerateController {
         methodChoice.setDisable(disabled);
         maxWordsSpinner.setDisable(disabled);
         generateButton.setDisable(disabled);
+        batchSizeSpinner.setDisable(disabled);
+        batchButton.setDisable(disabled);
     }
 
     /**
@@ -165,5 +188,65 @@ public class GenerateController {
             messageLabel.setText("The sentence was generated but could not be saved. "
                     + exception.getMessage());
         }
+    }
+
+    /**
+     * Generates a batch of sentences. The start word is optional here: when it is empty,
+     * the logic layer starts each sentence from a random known word.
+     */
+    @FXML
+    protected void onGenerateBatch() {
+        if (applicationController == null) {
+            messageLabel.setText("Application services are unavailable.");
+            return;
+        }
+
+        try {
+            maxWordsSpinner.commitValue();
+            batchSizeSpinner.commitValue();
+            GenerationMethod method = methodChoice.getValue();
+
+            List<Sentence> batch = applicationController.generateBatch(
+                    startWordField.getText().trim(),
+                    batchSizeSpinner.getValue(),
+                    maxWordsSpinner.getValue(),
+                    method);
+            showBatch(batch);
+            messageLabel.setText("");
+        } catch (IllegalArgumentException exception) {
+            messageLabel.setText(exception.getMessage());
+        } catch (StorageException exception) {
+            messageLabel.setText("The batch was generated but could not be fully saved. "
+                    + exception.getMessage());
+        }
+    }
+
+    /**
+     * Adds the latest batch to the learned vocabulary so later sentences can use it.
+     */
+    @FXML
+    protected void onAddBatch() {
+        if (applicationController == null || latestBatch.isEmpty()) {
+            return;
+        }
+
+        try {
+            applicationController.learnFromSentences(latestBatch);
+            messageLabel.setText("Added " + latestBatch.size() + " sentences to the vocabulary.");
+            addBatchButton.setDisable(true);
+            refresh();
+        } catch (StorageException exception) {
+            messageLabel.setText("Could not save the vocabulary. " + exception.getMessage());
+        }
+    }
+
+    private void showBatch(List<Sentence> batch) {
+        latestBatch = new ArrayList<>(batch);
+        batchList.getItems().clear();
+        for (Sentence sentence : batch) {
+            batchList.getItems().add(sentence.asText());
+        }
+        batchLabel.setText("Latest batch (" + batch.size() + ")");
+        addBatchButton.setDisable(batch.isEmpty());
     }
 }

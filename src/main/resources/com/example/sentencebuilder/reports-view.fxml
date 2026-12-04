@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.sentencebuilder.ui.ReportsController">
+    <padding>
+        <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+    </padding>
+
+    <Label text="Reports" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <Tab text="Words">
+            <VBox spacing="8.0">
+                <padding>
+                    <Insets top="10.0"/>
+                </padding>
+                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                    <TextField fx:id="wordFilterField" promptText="Filter words" HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="wordCountLabel"/>
+                </HBox>
+                <Label text="Click a column heading to sort. Shift-click adds a second sort."/>
+                <TableView fx:id="wordTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="wordColumn" text="Word" prefWidth="180.0"/>
+                        <TableColumn fx:id="occurrenceColumn" text="Times seen" prefWidth="100.0"/>
+                        <TableColumn fx:id="startColumn" text="Starts sentence" prefWidth="120.0"/>
+                        <TableColumn fx:id="endColumn" text="Ends sentence" prefWidth="110.0"/>
+                        <TableColumn fx:id="followerColumn" text="Different next words" prefWidth="140.0"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+        <Tab text="Sentence history">
+            <VBox spacing="8.0">
+                <padding>
+                    <Insets top="10.0"/>
+                </padding>
+                <HBox spacing="8.0" alignment="CENTER_LEFT">
+                    <TextField fx:id="sentenceFilterField" promptText="Filter sentences" HBox.hgrow="ALWAYS"/>
+                    <CheckBox fx:id="duplicatesOnlyCheck" text="Duplicates only"/>
+                    <Label fx:id="sentenceCountLabel"/>
+                </HBox>
+                <TableView fx:id="sentenceTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="sentenceColumn" text="Sentence" prefWidth="330.0"/>
+                        <TableColumn fx:id="methodColumn" text="Method" prefWidth="110.0"/>
+                        <TableColumn fx:id="timeColumn" text="Generated" prefWidth="140.0"/>
+                        <TableColumn fx:id="timesColumn" text="Times" prefWidth="60.0"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>

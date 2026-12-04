@@ -67,12 +67,31 @@ class AutocompleteIntegrationTest {
 
         // Record an approved follower through existing logic rather than
         // JavaFX widgets or direct database access.
-        controller.recordSuggestionChoice("the", "bird");
+        controller.recordApprovedSuggestionChoice("the", "bird");
 
         assertEquals(4, controller.getKnownWordCount());
         List<WordSuggestion> updated = controller.suggestNextWords("the", 5);
         assertEquals("cat", updated.get(0).wordText());
         assertEquals("bird", updated.get(1).wordText());
         assertEquals(1, updated.get(1).followerCount());
+    }
+
+    /** Unknown words are rejected unless the caller uses the explicit approval path. */
+    @Test
+    void unapprovedUnknownSuggestionIsNotAdded() throws IOException {
+        Path source = tempDirectory.resolve("known-word.txt");
+        Files.writeString(source, "the cat");
+
+        ApplicationController controller = new ApplicationController();
+        controller.importFile(source, () -> false, (completed, total) -> { });
+
+        try {
+            controller.recordSuggestionChoice("the", "teh");
+        } catch (IllegalArgumentException expected) {
+            // Expected: a typo must not enter the vocabulary or persistence path.
+        }
+
+        assertEquals(false, controller.isKnownWord("teh"));
+        assertEquals(2, controller.getKnownWordCount());
     }
 }

@@ -476,3 +476,42 @@ WHAT I DID (HUMAN REVIEW)
 TIMESHEET NOTE
 
 Planned duplicate-sentence detection and reporting support in the business logic layer
+
+--------------------------------------------------------------------------------
+
+AI usage: Person 2 (Subom Sigdel), November 17, 2026
+
+Course: CS4485.0W1 Senior Design, Fall 2026, Team 25, Sentence Builder
+Tool: Codex (AI-assisted coding)
+
+PROMPT
+
+Implement a safety check for autocomplete words that are not already in the
+vocabulary/database so a typo cannot be persisted accidentally. Preserve an
+explicit approval path for intentional new words, update the UI integration,
+add regression coverage, and document this AI-assisted change.
+
+WHAT THE AI ASSISTANT DID
+
+- Made ordinary suggestion recording reject words that are not already known.
+- Added a separately named approved-suggestion path for intentional new words.
+- Updated the autocomplete UI to use the approved path only after confirmation.
+- Added a database-layer guard that rejects unknown words before any write.
+- Added a regression test proving an unapproved typo is not added.
+
+WHAT I DID (HUMAN REVIEW)
+
+- Reviewed the controller, UI, repository, and test changes for three-layer separation.
+- Confirmed that explicit user approval still permits legitimate new vocabulary.
+
+FILES TOUCHED WITH AI ASSISTANCE
+
+- src/main/java/com/example/sentencebuilder/logic/ApplicationController.java
+- src/main/java/com/example/sentencebuilder/ui/AutocompleteController.java
+- src/main/java/com/example/sentencebuilder/data/WordRepository.java
+- src/test/java/com/example/sentencebuilder/logic/AutocompleteIntegrationTest.java
+- docs/AI-Usage-Person2-Subom-Sigdel.md
+
+TIMESHEET NOTE
+
+Prevented unapproved unknown autocomplete words, including typos, from entering the vocabulary or database.

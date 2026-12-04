@@ -212,10 +212,9 @@ public class WordRepository implements VocabularyRepository {
 
     /**
      * Counts one autocomplete choice the same way {@code Vocabulary.recordUserChoice} does
-     * in memory: the chosen word and the pair (previous, chosen) each get one more
-     * occurrence and one more user choice. Words not stored yet are added first. Because
-     * the stored counts stay in step with memory, the whole vocabulary does not need to be
-     * saved again after each choice.
+     * in memory. Both words must already exist in the database; unknown input is rejected
+     * so a typo cannot be persisted accidentally. Explicitly approved new words must be
+     * saved through the vocabulary path before this method is called.
      *
      * @param previousWordText completed word before the cursor
      * @param chosenWordText word the user chose or typed next
@@ -228,8 +227,12 @@ public class WordRepository implements VocabularyRepository {
         try (Connection connection = open()) {
             connection.setAutoCommit(false);
             try {
-                long previousId = ensureWord(connection, previous);
-                long chosenId = ensureWord(connection, chosen);
+                Long previousId = findWordId(connection, previous);
+                Long chosenId = findWordId(connection, chosen);
+                if (previousId == null || chosenId == null) {
+                    throw new IllegalArgumentException(
+                            "Suggestion choices may only record words already in the database.");
+                }
 
                 try (PreparedStatement pair = connection.prepareStatement(
                         "INSERT INTO word_followers "

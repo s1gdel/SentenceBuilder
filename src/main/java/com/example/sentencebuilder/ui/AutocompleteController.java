@@ -216,7 +216,12 @@ public class AutocompleteController {
             if (previousWord != null && applicationController.isKnownWord(previousWord)) {
                 // Record a known word or a newly confirmed follower through the
                 // existing business-logic API.
-                applicationController.recordSuggestionChoice(previousWord, completedWord);
+                if (knownWord) {
+                    applicationController.recordSuggestionChoice(previousWord, completedWord);
+                } else {
+                    applicationController.recordApprovedSuggestionChoice(
+                            previousWord, completedWord);
+                }
             } else if (!knownWord) {
                 // Save a confirmed first word without inventing a follower
                 // relationship when no previous word exists.

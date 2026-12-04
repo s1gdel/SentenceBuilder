@@ -213,18 +213,42 @@ public class ApplicationController {
 
     /**
      * Records that the user picked or typed a word after a completed word in
-     * autocomplete. Unknown words are added; known pairs have their user-choice
-     * count increased.
+     * autocomplete. Both words must already be known; use
+     * {@link #recordApprovedSuggestionChoice(String, String)} only after explicit
+     * user approval to add an unfamiliar word.
      *
      * @param previousWordText completed word before the cursor
      * @param chosenWordText word the user chose or typed next
      */
     public void recordSuggestionChoice(String previousWordText, String chosenWordText) {
+        if (!isKnownWord(previousWordText) || !isKnownWord(chosenWordText)) {
+            throw new IllegalArgumentException(
+                    "Suggestion choices may only record words already in the vocabulary.");
+        }
         vocabulary.recordUserChoice(previousWordText, chosenWordText);
         if (repository != null) {
             repository.recordUserChoice(previousWordText, chosenWordText);
             repository.saveVocabulary(vocabulary);
         }
+    }
+
+    /**
+     * Records a suggestion after the user explicitly approved adding an unknown
+     * word. This is the only autocomplete path that may introduce new text.
+     *
+     * @param previousWordText completed word before the cursor
+     * @param chosenWordText word explicitly approved by the user
+     */
+    public void recordApprovedSuggestionChoice(
+            String previousWordText, String chosenWordText) {
+        if (!isKnownWord(previousWordText)) {
+            throw new IllegalArgumentException(
+                    "The previous suggestion word must already be known.");
+        }
+        if (!isKnownWord(chosenWordText)) {
+            addUserWord(chosenWordText);
+        }
+        recordSuggestionChoice(previousWordText, chosenWordText);
     }
 
     /**

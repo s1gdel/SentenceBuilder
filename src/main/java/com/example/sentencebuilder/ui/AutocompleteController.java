@@ -25,7 +25,7 @@ import javafx.scene.control.TextArea;
  * unfamiliar typed word requires confirmation before being learned.
  *
  * <p>Sentence Builder, CS4485.0W1 Senior Design, Team 25.
- * I, Jinesh Patel (NetID: JAP220022), started this UI on October 30, 2026.
+ * Jinesh Patel (NetID: JAP220022) started this UI on October 30, 2026.
  * I added unknown-word confirmation on November 6, 2026.
  * AI prompt: Build a JavaFX autocomplete tab using the existing next-word
  * suggestions and record confirmed user choices after completed words.

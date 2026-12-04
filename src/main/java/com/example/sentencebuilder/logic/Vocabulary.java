@@ -59,7 +59,7 @@ public class Vocabulary {
 
     /**
      * Merges successfully staged imports into the shared vocabulary.
-     * Contribution (October 23, 2026): I, Jinesh Patel, added this merge
+     * Contribution (October 23, 2026): Jinesh Patel added this merge
      * integration to prevent cancelled imports from leaving partial counts.
      * AI prompt: Merge staged vocabulary word and follower counts after a
      * successful file import.

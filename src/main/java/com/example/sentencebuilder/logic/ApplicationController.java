@@ -393,7 +393,7 @@ public class ApplicationController {
                 cancelled,
                 progress);
 
-        // Contribution (October 23, 2026): I, Jinesh Patel, added staged importing.
+        // Contribution (October 23, 2026): Jinesh Patel added staged importing.
         // Vocabulary changes remain isolated until the full import succeeds,
         // preventing cancelled imports from leaking partial data to other tabs.
         // AI prompt: Stage imported words and merge only after success so

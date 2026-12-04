@@ -14,7 +14,7 @@ import org.junit.jupiter.api.io.TempDir;
  * Tests autocomplete's shared controller contract without a JavaFX display.
  * A declined confirmation is represented by making no write.
  *
- * <p>I, Jinesh Patel (NetID: JAP220022), started these tests on October 30,
+ * <p>Jinesh Patel (NetID: JAP220022) started these tests on October 30,
  * 2026 for CS4485.0W1 Senior Design, Team 25. I added confirmation
  * regression coverage on November 6, 2026.
  * AI prompt: Test ranked autocomplete suggestions, new word recording,

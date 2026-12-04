@@ -105,7 +105,7 @@ public class HelloApplication extends Application {
         ReportsController reportsController = reportsLoader.getController();
         reportsController.setApplicationController(applicationController);
 
-        // Contribution (October 30, 2026): I, Jinesh Patel, added this guard.
+        // Contribution (October 30, 2026): Jinesh Patel added this guard.
         // Generate and Autocomplete remain unavailable until vocabulary exists,
         // preventing navigation to screens without usable data.
         // AI prompt: Disable feature tabs until the shared vocabulary has words.
@@ -113,7 +113,7 @@ public class HelloApplication extends Application {
         generateTab.setDisable(noVocabulary);
         autocompleteTab.setDisable(noVocabulary);
 
-        // Contribution (October 30, 2026): I, Jinesh Patel, connected these tabs.
+        // Contribution (October 30, 2026): Jinesh Patel connected these tabs.
         // Navigation stays in the application shell rather than coupling the
         // Import controller to other screens. Success refreshes views and selects Generate.
         // AI prompt: Refresh and enable generation/autocomplete after an import,

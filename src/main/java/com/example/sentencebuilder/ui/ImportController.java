@@ -21,7 +21,7 @@ import javafx.stage.FileChooser;
  * Sentence Builder's Import tab. File reads and repository work are delegated
  * to a JavaFX Task so the interface stays responsive.
  *
- * <p>I, Jinesh Patel (NetID: JAP220022), started this module on October 9,
+ * <p>Jinesh Patel (NetID: JAP220022) started this module on October 9,
  * 2026 for CS4485.0W1 Senior Design, Team 25. I integrated vocabulary on
  * October 16 and 23, and coordinated the screens on October 30, 2026.
  * AI prompt: Create a JavaFX text-file import screen with validation,

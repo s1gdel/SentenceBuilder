@@ -1,6 +1,6 @@
 -- CS4485 Senior Design - Sentence Builder
 -- Database schema foundation.
--- I, Jinesh Patel (NetID: JAP220022), contributed the initial schema
+-- Jinesh Patel (NetID: JAP220022) contributed the initial schema
 -- structure starting September 25, 2026 for CS4485.0W1 Senior Design,
 -- Team 25. Later JDBC implementation and schema maintenance belong
 -- to the team's database contributors.

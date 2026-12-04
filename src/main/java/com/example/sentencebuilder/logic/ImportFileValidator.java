@@ -9,7 +9,7 @@ import java.util.Locale;
  * Validation is shared by JavaFX and the application controller so callers
  * cannot bypass required file checks.
  *
- * <p>I, Jinesh Patel (NetID: JAP220022), started this class on September 25,
+ * <p>Jinesh Patel (NetID: JAP220022) started this class on September 25,
  * 2026 for CS4485.0W1 Senior Design, Team 25.
  * AI prompt: Validate selected text-file paths for existence,
  * readability, file type, and the .txt extension.

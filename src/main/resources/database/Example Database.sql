@@ -1,3 +1,8 @@
+-- This Database was written by me Lance Miller lcm230001
+-- as a first version of the database it has since been retired. 
+-- A new database schema is used for the final product and this
+-- schema simply remains as a reference.
+
 -- Create the main database
 
 CREATE DATABASE IF NOT EXISTS sentence_builder;
